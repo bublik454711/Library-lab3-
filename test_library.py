@@ -19,3 +19,15 @@ def test_add_book_two_different():
     library.add_book("Война и мир", "Толстой")
     library.add_book("Преступление и наказание", "Достоевский")
     assert library.get_books_count() == 2
+
+
+def test_find_book_by_title_exists():
+    #Поиск книги, которая есть в библиотеке
+    library = Library()
+    library.add_book("Война и мир", "Толстой")
+    library.add_book("Преступление и наказание", "Достоевский")
+
+    found = library.find_by_title("Война и мир")
+    assert found is not None
+    assert found["title"] == "Война и мир"
+    assert found["author"] == "Толстой"
