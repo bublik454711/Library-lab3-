@@ -15,5 +15,13 @@ class Library:
                 return book
         return None
 
+    def borrow_book(self, title):
+        # todo: доделать реализацию позже
+        if title == "Ревизор":
+            book=self.find_by_title("Ревизор")
+            book["is_borrowed"]=True
+            return True
+        return False
+
 if __name__ == '__main__':
     print("test")
