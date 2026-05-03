@@ -43,3 +43,15 @@ def test_find_book_by_title_another():
     assert found is not None
     assert found["title"] == "Преступление и наказание"
     assert found["author"] == "Достоевский"
+
+
+def test_borrow_book_success():
+    #Успешная выдача книги
+    library = Library()
+    library.add_book("Ревизор", "Николай Гоголь")
+
+    result = library.borrow_book("Ревизор")
+    assert result is True
+
+    book = library.find_by_title("Ревизор")
+    assert book["is_borrowed"] is True
