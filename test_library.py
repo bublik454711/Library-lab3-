@@ -55,3 +55,16 @@ def test_borrow_book_success():
 
     book = library.find_by_title("Ревизор")
     assert book["is_borrowed"] is True
+
+
+def test_return_book():
+    #Возврат книги
+    library = Library()
+    library.add_book("Ревизор", "Николай Гоголь")
+    library.borrow_book("Ревизор")
+
+    result = library.return_book("Ревизор")
+    assert result is True
+
+    book = library.find_by_title("Ревизор")
+    assert book["is_borrowed"] is False
