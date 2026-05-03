@@ -16,10 +16,16 @@ class Library:
         return None
 
     def borrow_book(self, title):
-        # todo: доделать реализацию позже
-        if title == "Ревизор":
-            book=self.find_by_title("Ревизор")
-            book["is_borrowed"]=True
+        book = self.find_by_title(title)
+        if book and not book["is_borrowed"]:
+            book["is_borrowed"] = True
+            return True
+        return False
+
+    def return_book(self, title):
+        book = self.find_by_title(title)
+        if book and book["is_borrowed"]:
+            book["is_borrowed"] = False
             return True
         return False
 
