@@ -29,5 +29,9 @@ class Library:
             return True
         return False
 
+    def get_all_books(self):
+        return self._books
+
+
 if __name__ == '__main__':
     print("test")
