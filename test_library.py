@@ -68,3 +68,17 @@ def test_return_book():
 
     book = library.find_by_title("Ревизор")
     assert book["is_borrowed"] is False
+
+def test_get_all_books():
+    # Возврат всех книг
+    library = Library()
+    library.add_book("Война и мир", "Толстой")
+    library.add_book("Преступление и наказание", "Достоевский")
+
+    books = library.get_all_books()
+
+    assert len(books) == 2
+    assert books[0]["title"] == "Война и мир"
+    assert books[0]["author"] == "Толстой"
+    assert books[1]["title"] == "Преступление и наказание"
+    assert books[1]["author"] == "Достоевский"
