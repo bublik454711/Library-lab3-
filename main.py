@@ -10,9 +10,9 @@ class Library:
         return len(self._books)
 
     def find_by_title(self, title):
-        # todo: доделать реализацию позже
-        if title == "Война и мир":
-            return {"title": "Война и мир", "author": "Толстой", "is_borrowed": False}
+        for book in self._books:
+            if book["title"] == title:
+                return book
         return None
 
 if __name__ == '__main__':
