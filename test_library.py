@@ -31,3 +31,15 @@ def test_find_book_by_title_exists():
     assert found is not None
     assert found["title"] == "Война и мир"
     assert found["author"] == "Толстой"
+
+
+def test_find_book_by_title_another():
+    #Поиск другой книги
+    library = Library()
+    library.add_book("Война и мир", "Толстой")
+    library.add_book("Преступление и наказание", "Достоевский")
+
+    found = library.find_by_title("Преступление и наказание")
+    assert found is not None
+    assert found["title"] == "Преступление и наказание"
+    assert found["author"] == "Достоевский"
