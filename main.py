@@ -32,6 +32,65 @@ class Library:
     def get_all_books(self):
         return self._books
 
+def main():
+    lib = Library()
 
-if __name__ == '__main__':
-    print("test")
+    while True:
+        print("\nСИСТЕМА УПРАВЛЕНИЯ БИБЛИОТЕКОЙ")
+        print("1. Добавить книгу")
+        print("2. Найти книгу по названию")
+        print("3. Выдать книгу")
+        print("4. Вернуть книгу")
+        print("5. Показать все книги")
+        print("0. Выход")
+
+        choice = input("Ваш выбор: ")
+
+        if choice == "0":
+            break
+        elif choice == "1":
+            title = input("Название: ")
+            author = input("Автор: ")
+            lib.add_book(title, author)
+            print(f"Книга '{title}' добавлена!")
+        elif choice == "2":
+            title = input("Название для поиска: ")
+            book = lib.find_by_title(title)
+            if book:
+                if book["is_borrowed"]:
+                    status = "выдана"
+                else:
+                    status ="в наличии"
+                print(f"Найдено: {book['title']} - {book['author']} ({status})")
+            else:
+                print("Книга не найдена")
+        elif choice == "3":
+            title = input("Название книги для выдачи: ")
+            if lib.borrow_book(title):
+                print(f"Книга '{title}' выдана")
+            else:
+                print("Не удалось выдать книгу (не найдена или уже выдана)")
+        elif choice == "4":
+            title = input("Название книги для возврата: ")
+            if lib.return_book(title):
+                print(f"Книга '{title}' возвращена")
+            else:
+                print("Не удалось вернуть книгу")
+        elif choice == "5":
+            books = lib.get_all_books()
+            if not books:
+                print("Библиотека пуста")
+            else:
+                print("\nВСЕ КНИГИ")
+                for i, book in enumerate(books, 1):
+                    if book["is_borrowed"]:
+                        status = "выдана"
+                    else:
+                        status = "в наличии"
+                    print(f"{i}. {book['title']} - {book['author']} [{status}]")
+        else:
+            print("Неверный выбор")
+
+
+if __name__ == "__main__":
+    main()
